@@ -177,7 +177,9 @@ void autonomous() {
 	if (autonLeftSide) {
 		drive.tare();
 		intake_mg.move(75);
-		drive.drive(10);
+		lift_mg.move(75);
+		pros::delay(600);
+		drive.drive(12);
 		drive.turn(90);
 		drive.drive(23.5);
 		intake_mg.move(-75);
