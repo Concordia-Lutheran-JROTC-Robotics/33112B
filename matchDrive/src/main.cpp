@@ -176,7 +176,7 @@ void autonomous() {
 	autonLeftSide = true;
 	if (autonLeftSide) {
 		drive.tare();
-		// intake_mg.move(75);
+		intake_mg.move(75);
 		drive.drive(10);
 		drive.turn(90);
 		drive.drive(23.5);
