@@ -19,50 +19,80 @@ pros::MotorGroup lift_mg({16, -6});
 pros::MotorGroup intake_mg({-2, 12});
 
 class Drivetrain {
-    pros::MotorGroup left{1, 7, 10};
-    pros::MotorGroup right{-11, -17, -20};
-    pros::Imu imu{21};
+    pros::MotorGroup left{17, 14, 18};
+    pros::MotorGroup right{-4, -8, -10};
 
-    static constexpr double TICKS_PER_INCH = 40.1;  // ← CALIBRATE THIS
+    static constexpr double TICKS_PER_INCH = 40.1;   // ← CALIBRATE THIS
+    static constexpr double TICKS_PER_DEGREE = 4.06; // ← 3.83 gave 85° for a 90° turn → 3.83 × (90/85) ≈ 4.06
 
 public:
     // ── Drive a distance in inches (negative = backward) ──
     void drive(double inches, int speed = 60) {
-        int ticks = -inches * TICKS_PER_INCH;
-        left.tare_position();
-        right.tare_position();
-        left.move_relative(40.1, speed-20);
-        right.move_relative(40.1, speed-20);
+		int ticks = -inches * TICKS_PER_INCH;
+
+		left.tare_position();
+		right.tare_position();
+
 		left.move_relative(ticks, speed);
-        right.move_relative(ticks, speed);
-		left.move_relative(40.1, speed-20);
-        right.move_relative(40.1, speed-20);
-        // Wait until both sides are near target
-        int timeout = 0;
-        while ((std::abs(left.get_position() - ticks) > 10 ||
-                std::abs(right.get_position() - ticks) > 10) && timeout < 1500) { // 15 seconds max
-					pros::delay(10);
-            timeout++;
-        }
-        stop();
-    }
+		right.move_relative(ticks, speed);
 
-    // ── Turn by degrees (positive = right, negative = left) ──
-    void turn(double degrees, int speed = 150) {
-        double start = imu.get_rotation();  // unbounded, doesn't wrap
-        double target = start + degrees;
+		int timeout = 0;
 
-        left.move_velocity(-speed);
-        right.move_velocity(speed);
+		while (timeout < 1500) {
+			double leftPos = left.get_position();
+			double rightPos = right.get_position();
 
-        int timeout = 0;
-        while (std::abs(imu.get_rotation() - target) > 1.0 && timeout < 1000) {
-            pros::delay(10);
-            timeout++;
-        }
+			if (timeout % 50 == 0) {
+				pros::lcd::print(3, "Left: %.1f", leftPos);
+				pros::lcd::print(4, "Right: %.1f", rightPos);
+				pros::lcd::print(5, "Target: %d", ticks);
+			}
 
-        stop();
-    }
+			if (std::abs(leftPos - ticks) < 10 &&
+				std::abs(rightPos - ticks) < 10) {
+				break;
+			}
+
+			pros::delay(10);
+			timeout++;
+		}
+
+		pros::lcd::print(6, "Timeout: %d", timeout);
+		stop();
+	}
+
+    void turn(double degrees, int speed = 40) {
+		left.tare_position();
+		right.tare_position();
+
+		int targetTicks = static_cast<int>(std::abs(degrees) * TICKS_PER_DEGREE);
+		int dir = degrees > 0 ? 1 : -1;  // +1 = right turn, -1 = left turn
+
+		int timeout = 0;
+
+		while (timeout < 500) {
+			double leftPos = left.get_position();
+			double rightPos = right.get_position();
+			double avgPos = (std::abs(leftPos) + std::abs(rightPos)) / 2.0;
+
+			pros::lcd::print(3, "Left: %.1f", leftPos);
+			pros::lcd::print(4, "Right: %.1f", rightPos);
+			pros::lcd::print(5, "Target: %d", targetTicks);
+
+			if (avgPos >= targetTicks) {
+				break;
+			}
+
+			left.move_velocity(-dir * speed);
+			right.move_velocity(dir * speed);
+
+			pros::delay(10);
+			timeout++;
+		}
+
+		left.move(0);
+		right.move(0);
+	}
 
     // ── Stop ──
     void stop() {
@@ -74,7 +104,6 @@ public:
     void tare() {
         left.tare_position();
         right.tare_position();
-        imu.tare_rotation();
     }
 };
 
@@ -147,7 +176,7 @@ void autonomous() {
 	autonLeftSide = true;
 	if (autonLeftSide) {
 		drive.tare();
-		intake_mg.move(75);
+		// intake_mg.move(75);
 		drive.drive(10);
 		drive.turn(90);
 		drive.drive(23.5);
