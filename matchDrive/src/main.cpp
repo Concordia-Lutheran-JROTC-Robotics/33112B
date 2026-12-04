@@ -212,7 +212,7 @@ void digital_down_function() {
 		intake_mg.move(0);
 		intake_mg_active = false;
 	} else if (!intake_mg_active) {
-		intake_mg.move(-75);
+		intake_mg.move(-100);
 		intake_mg_active = true;
 	}
 }
@@ -222,7 +222,7 @@ void digital_right_function() {
 		intake_mg.move(0);
 		intake_mg_active = false;
 	} else if (!intake_mg_active) {
-		intake_mg.move(75);
+		intake_mg.move(100);
 		intake_mg_active = true;
 	}
 }
