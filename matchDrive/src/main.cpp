@@ -146,8 +146,16 @@ void competition_initialize() {
 void autonomous() {
 	autonLeftSide = true;
 	if (autonLeftSide) {
-		// Left side code here
-	} else if (autonRightSide) {
+		drive.tare();
+		intake_mg.move(75);
+		drive.drive(10);
+		drive.turn(90);
+		drive.drive(23.5);
+		intake_mg.move(-75);
+		
+
+	}
+ else if (autonRightSide) {
 		pros::lcd::set_text(1, "Right Side Autonomous");
 		// Right side code here
 	} else if (!autonLeftSide && !autonRightSide) {
