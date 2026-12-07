@@ -22,7 +22,7 @@ class Drivetrain {
     pros::MotorGroup left{17, 14, 18};
     pros::MotorGroup right{-4, -8, -10};
 
-    static constexpr double TICKS_PER_INCH = 40.1;   // ← CALIBRATE THIS
+    static constexpr double TICKS_PER_INCH = 36.1;   // recalibrated: 18in commanded -> 19.5in traveled
     static constexpr double TICKS_PER_DEGREE = 4.06; // ← 3.83 gave 85° for a 90° turn → 3.83 × (90/85) ≈ 4.06
 
 public:
@@ -180,16 +180,19 @@ void autonomous() {
 		drive.tare();
 		intake_mg.move(75);
 		lift_mg.move(75);
-		pros::delay(1000);
+		pros::delay(300);
 		lift_mg.move(0);
-		drive.drive(12);
-		drive.turn(90);
-		drive.drive(23.5);
-		intake_mg.move(-75);
-		
-
+		drive.drive(18, 40);
+		drive.turn(90, 30);
+		drive.drive(23.5, 40);
+		lift_mg.move(-75);
+		pros::delay(250);
+		lift_mg.move(0);
+		drive.drive(-1, 40);
+		intake_mg.move(-200);
+		drive.drive(-15, 40);
 	}
- else if (autonRightSide) {
+	else if (autonRightSide) {
 		pros::lcd::set_text(1, "Right Side Autonomous");
 		// Right side code here
 	} else if (!autonLeftSide && !autonRightSide) {
@@ -280,7 +283,7 @@ void opcontrol() {
 	
 	// Record initial position so lift never goes back further than start
 	lift_mg.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
-
+	autonomous();
 	while (true) {
 		pros::lcd::print(0, "%d %d %d", (pros::lcd::read_buttons() & LCD_BTN_LEFT) >> 2,
 		                 (pros::lcd::read_buttons() & LCD_BTN_CENTER) >> 1,
