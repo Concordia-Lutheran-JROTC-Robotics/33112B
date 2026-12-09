@@ -178,15 +178,33 @@ void autonomous() {
 	intake_mg.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
 	if (autonLeftSide) {
 		drive.tare();
-		intake_mg.move(75);  // turn on the intake motor group (at 75/127ths power)
-		lift_mg.move(75);    // turn on the lift motor group
-		pros::delay(800);   // wait for 800 milliseconds
-		lift_mg.move(0);     
-		drive.drive(12);   
-		drive.turn(90);     
-		drive.drive(23.5);   
-		intake_mg.move(-75); 
+		lift_mg.move(75); // 75/127ths power
+		pros::delay(750);
+		lift_mg.move(0);
+		intake_mg.move(75); // positive brings in, negative ejects 
+		drive.drive(15,30);
+		drive.turn(90);
+		drive.drive(25,30);
+		lift_mg.move(-60);
+		pros::delay(750);
+		lift_mg.move(0);
+		intake_mg.move(-80);
+		drive.drive(-17,30);
+		drive.turn(-42);
+		intake_mg.move(75);
+		drive.drive(26.5,30);
+		drive.turn(135);
+		lift_mg.move(110);
+		pros::delay(800);
+		lift_mg.move(0);
+		drive.drive(27,30);
+		intake_mg.move(-75);
 		
+
+
+
+
+
 
 	}
  else if (autonRightSide) {
