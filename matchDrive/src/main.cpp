@@ -189,7 +189,7 @@ void autonomous() {
 		pros::delay(750);
 		lift_mg.move(0);
 		intake_mg.move(-80);
-		drive.drive(-17,30);
+		drive.drive(-116.75,30);
 		drive.turn(-42);
 		intake_mg.move(75);
 		drive.drive(30,30);
