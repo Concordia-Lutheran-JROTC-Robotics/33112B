@@ -192,20 +192,15 @@ void autonomous() {
 		drive.drive(-17,30);
 		drive.turn(-42);
 		intake_mg.move(75);
-		drive.drive(26.5,30);
+		drive.drive(30,30);
 		drive.turn(135);
 		lift_mg.move(110);
 		pros::delay(800);
 		lift_mg.move(0);
-		drive.drive(27,30);
-		intake_mg.move(-75);
-		
-
-
-
-
-
-
+		drive.drive(27,60);
+		intake_mg.move(-80);
+		pros::delay(600);
+		intake_mg.move(0);
 	}
  else if (autonRightSide) {
 		pros::lcd::set_text(1, "Right Side Autonomous");

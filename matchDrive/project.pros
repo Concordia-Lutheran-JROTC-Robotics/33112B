@@ -1,7 +1,7 @@
 {
   "py/object": "pros.conductor.project.Project",
   "py/state": {
-    "project_name": "matchDrive",
+    "project_name": "REVERSE-matchDrive",
     "target": "v5",
     "templates": {
       "kernel": {
@@ -593,7 +593,8 @@
     },
     "upload_options": {
       "icon": "pros",
-      "description": "My PROS Project"
+      "description": "My PROS Project",
+      "slot": 3
     },
     "use_early_access": false
   }
