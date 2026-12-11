@@ -178,7 +178,7 @@ void autonomous() {
 	intake_mg.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
 	if (autonLeftSide) {
 		drive.tare();
-		lift_mg.move(75); // 75/127ths power
+		lift_mg.move(75);
 		pros::delay(750);
 		lift_mg.move(0);
 		intake_mg.move(75); // positive brings in, negative ejects 
