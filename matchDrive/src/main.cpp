@@ -175,7 +175,7 @@ void competition_initialize() {
 void autonomous() {
 	lift_mg.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
 	intake_mg.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
-	if (autonRightSide) {
+	if (autonLeftSide) {
 		drive.tare();
 		lift_mg.move(75); // 75/127ths power
 		pros::delay(750);
@@ -194,7 +194,7 @@ void autonomous() {
 		drive.drive(15,60);
 		drive.drive(-17,60);
 	}
- else if (autonLeftSide) {
+ else if (autonRightSide) {
 		pros::lcd::set_text(1, "Left Side Autonomous");
 		drive.tare();
 		lift_mg.move(75); // 75/127ths power
