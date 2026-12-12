@@ -173,10 +173,9 @@ void competition_initialize() {
  * from where it left off.
  */
 void autonomous() {
-	autonLeftSide = true;
 	lift_mg.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
 	intake_mg.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
-	if (autonLeftSide) {
+	if (autonRightSide) {
 		drive.tare();
 		lift_mg.move(75); // 75/127ths power
 		pros::delay(750);
@@ -184,27 +183,36 @@ void autonomous() {
 		intake_mg.move(75); // positive brings in, negative ejects 
 		drive.drive(15,30);
 		drive.turn(90);
-		drive.drive(25,30);
-		lift_mg.move(-60);
+		drive.drive(25,30);  
+		lift_mg.move(-60);  //First pin ideally scored here
 		pros::delay(750);
 		lift_mg.move(0);
-		intake_mg.move(-80);
-		drive.drive(-116.75,30);
-		drive.turn(-42);
-		intake_mg.move(75);
-		drive.drive(30,30);
-		drive.turn(135);
-		lift_mg.move(110);
-		pros::delay(800);
-		lift_mg.move(0);
-		drive.drive(27,60);
-		intake_mg.move(-80);
-		pros::delay(600);
-		intake_mg.move(0);
+		intake_mg.move(-80); 
+		drive.drive(-22.75,30);
+		drive.turn(-90);
+		drive.drive(-17,60);
+		drive.drive(15,60);
+		drive.drive(-17,60);
 	}
- else if (autonRightSide) {
-		pros::lcd::set_text(1, "Right Side Autonomous");
-		// Right side code here
+ else if (autonLeftSide) {
+		pros::lcd::set_text(1, "Left Side Autonomous");
+		drive.tare();
+		lift_mg.move(75); // 75/127ths power
+		pros::delay(750);
+		lift_mg.move(0);
+		intake_mg.move(75); // positive brings in, negative ejects 
+		drive.drive(15,30);
+		drive.turn(-90);
+		drive.drive(25,30);  
+		lift_mg.move(-60);  //First pin ideally scored here
+		pros::delay(750);
+		lift_mg.move(0);
+		intake_mg.move(-80); 
+		drive.drive(-22.75,30);
+		drive.turn(90);
+		drive.drive(-15,60);
+		drive.drive(15,60);
+		drive.drive(-20,60);
 	} else if (!autonLeftSide && !autonRightSide) {
 		pros::lcd::set_text(1, "Autonomous Disabled");
 	} else {
