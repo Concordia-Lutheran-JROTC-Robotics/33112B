@@ -15,8 +15,9 @@ static bool autonLeftSide = true;
 static bool autonRightSide = false;
 pros::MotorGroup left_mg({17, 14, 18});
 pros::MotorGroup right_mg({-4, -8, -10});
-pros::MotorGroup lift_mg({16, -6});
+pros::MotorGroup lift_mg({16, -6}, pros::v5::MotorGears::green, pros::v5::MotorUnits::rotations);
 pros::MotorGroup intake_mg({-2, 12});
+pros::Motor toggle(21, pros::v5::MotorGears::green, pros::v5::MotorEncoderUnits::rotations);
 
 class Drivetrain {
     pros::MotorGroup left{17, 14, 18};
@@ -172,47 +173,72 @@ void competition_initialize() {
  * will be stopped. Re-enabling the robot will restart the task, not re-start it
  * from where it left off.
  */
-void autonomous() {
+void autonomous() { // 1 rotation = 5.5 inches from bottom C-channels
 	lift_mg.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
 	intake_mg.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
 	if (autonRightSide) {
+		toggle.move_relative(4, 150);
+		pros::delay(1000);
 		drive.tare();
 		lift_mg.move(75); // 75/127ths power
 		pros::delay(750);
 		lift_mg.move(0);
 		intake_mg.move(75); // positive brings in, negative ejects 
-		drive.drive(15,30);
+		drive.drive(16,45);
 		drive.turn(90);
-		drive.drive(25,30);  
+		drive.drive(25,45);  
 		lift_mg.move(-60);  //First pin ideally scored here
 		pros::delay(750);
 		lift_mg.move(0);
 		intake_mg.move(-80); 
-		drive.drive(-22.75,30);
-		drive.turn(-90);
-		drive.drive(-17,60);
-		drive.drive(15,60);
-		drive.drive(-17,60);
+		drive.drive(-20,45);
+		drive.turn(-42);
+		intake_mg.move(80);
+		drive.drive(27, 40);
+		drive.drive(2, 30);
+		lift_mg.move_relative(3, 100);
+		pros::delay(500);
+		drive.drive(4, 20);
+		drive.turn(135, 30);
+		drive.drive(24, 50);
+		lift_mg.move_relative(-1.5, 100);
+		pros::delay(1000);
+		intake_mg.move(-80);
+		drive.drive(-3, 100);
+		lift_mg.move_relative(-1.5, 100);
 	}
  else if (autonLeftSide) {
 		pros::lcd::set_text(1, "Left Side Autonomous");
+		toggle.move_relative(4, 150);
+		pros::delay(1000);
 		drive.tare();
 		lift_mg.move(75); // 75/127ths power
 		pros::delay(750);
 		lift_mg.move(0);
 		intake_mg.move(75); // positive brings in, negative ejects 
-		drive.drive(15,30);
+		drive.drive(16,45);
 		drive.turn(-90);
-		drive.drive(25,30);  
+		drive.drive(25,45);  
 		lift_mg.move(-60);  //First pin ideally scored here
 		pros::delay(750);
 		lift_mg.move(0);
 		intake_mg.move(-80); 
-		drive.drive(-22.75,30);
-		drive.turn(90);
-		drive.drive(-15,60);
-		drive.drive(15,60);
-		drive.drive(-20,60);
+		drive.drive(-20,45);
+		drive.turn(42);
+		intake_mg.move(80);
+		drive.drive(27, 40);
+		drive.drive(2, 30);
+		lift_mg.move_relative(3, 100);
+		pros::delay(500);
+		drive.drive(4, 20);
+		drive.turn(-135, 30);
+		drive.drive(24, 50);
+		lift_mg.move_relative(-1.5, 100);
+		pros::delay(1000);
+		intake_mg.move(-80);
+		drive.drive(-3, 100);
+		lift_mg.move_relative(-1.5, 100);
+
 	} else if (!autonLeftSide && !autonRightSide) {
 		pros::lcd::set_text(1, "Autonomous Disabled");
 	} else {
@@ -298,6 +324,7 @@ void digital_r1_function() {
 void opcontrol() {
 	
 	pros::lcd::set_text(1, "Driver Control");
+	autonomous();
 	
 	// Record initial position so lift never goes back further than start
 	lift_mg.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
@@ -362,6 +389,10 @@ void opcontrol() {
 			right_mg.move(50);
 			pros::delay(250);
 			intake_mg.move(-0);
+		}
+
+		if (master.get_digital_new_press(DIGITAL_R2)) {
+			toggle.move_relative(2, 200);
 		}
 
 		pros::delay(20);
