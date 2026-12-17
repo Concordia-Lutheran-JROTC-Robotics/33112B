@@ -242,7 +242,7 @@ void autonomous() { // 1 rotation = 5.5 inches from bottom C-channels
 		pros::delay(750);
 		lift_mg.move(0);
 		intake_mg.move(75); // positive brings in, negative ejects 
-		drive.drive(16,45);
+		drive.drive(15,45);
 		drive.turn(-90);
 		drive.drive(25,45);  
 		lift_mg.move(-60);  //First pin ideally scored here
@@ -252,7 +252,7 @@ void autonomous() { // 1 rotation = 5.5 inches from bottom C-channels
 		drive.drive(-20,45);
 		drive.turn(42);
 		drive.drive(27, 40);
-		drive.drive(2, 30);
+		drive.drive(1, 30);
 		intake_mg.move(80);
 		lift_mg.move_relative(3, 100);
 		pros::delay(500);
@@ -282,13 +282,13 @@ void autonomous() { // 1 rotation = 5.5 inches from bottom C-channels
 		drive.turn(90, 50);
 		drive.drive(10, 50);
 		drive.turn(90, 50);
-		drive.drive(16, 50);
+		drive.drive(17, 50);
 		intake_mg.move(80);
 		pros::delay(750);
 		lift_mg.move_relative(0.3, 100);
 		drive.drive(-3, 25);
-		drive.turn(180, 50);
 		lift_mg.move_relative(4.7, 100);
+		drive.turn(170, 50);
 	} else if (!autonLeftSide && !autonRightSide) {
 		pros::lcd::set_text(1, "Autonomous Disabled");
 	} else {
