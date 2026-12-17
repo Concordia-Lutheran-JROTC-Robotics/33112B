@@ -17,8 +17,9 @@ static bool autonRightSide = false;
 
 pros::MotorGroup left_mg({17, 14, 18});
 pros::MotorGroup right_mg({-4, -8, -10});
-pros::MotorGroup lift_mg({16, -6});
+pros::MotorGroup lift_mg({16, -6}, pros::v5::MotorGears::green, pros::v5::MotorUnits::rotations);
 pros::MotorGroup intake_mg({-2, 12});
+pros::Motor toggle(21, pros::v5::MotorGears::green, pros::v5::MotorUnits::rotations);
 
 class Drivetrain {
     pros::MotorGroup left{17, 14, 18};
@@ -173,90 +174,128 @@ void competition_initialize() {
  * will be stopped. Re-enabling the robot will restart the task, not re-start it
  * from where it left off.
  */
-void autonomous() {
-    drive.tare();
-	int liftMgPosition = lift_mg.get_position();
-
+void autonomous() { // 1 rotation = 5.5 inches from bottom C-channels
 	lift_mg.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
-	intake_mg.move(75);
-	lift_mg.move(75);
-	pros::delay(200);
-	lift_mg.move(0);
-    drive.drive(14, 25);
-    drive.turn(88, 25);
-	drive.drive(23, 25);
-	lift_mg.move(-75);
-	while(lift_mg.get_position() > liftMgPosition) {
-		pros::delay(20);
+	intake_mg.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
+	if (autonRightSide) {
+		toggle.move_relative(4, 150);
+		pros::delay(1000);
+		drive.tare();
+		lift_mg.move(75); // 75/127ths power
+		pros::delay(750);
+		lift_mg.move(0);
+		intake_mg.move(75); // positive brings in, negative ejects 
+		drive.drive(16,45);
+		drive.turn(90);
+		drive.drive(25,45);  
+		lift_mg.move(-60);  //First pin ideally scored here
+		pros::delay(750);
+		lift_mg.move(0);
+		intake_mg.move(-80); 
+		drive.drive(-20,45);
+		drive.turn(-42);
+		drive.drive(27, 40);
+		drive.drive(2, 30);
+		intake_mg.move(80);
+		lift_mg.move_relative(3, 100);
+		pros::delay(500);
+		drive.drive(4, 20);
+		drive.turn(135, 30);
+		drive.drive(24, 50);
+		lift_mg.move_relative(-1.5, 100);
+		pros::delay(1000);
+		intake_mg.move(-80);
+		drive.drive(-3, 100);
+		lift_mg.move_relative(-1.5, 100);
+		drive.drive(-18, 50);
+		drive.turn(-38, 50);
+		drive.drive(26, 50);
+		intake_mg.move(80);
+		lift_mg.move_relative(4.2, 100);
+		drive.drive(3, 50);
+		pros::delay(1000);
+		drive.turn(128, 50);
+		drive.drive(18, 50);
+		lift_mg.move_relative(-2, 100);
+		pros::delay(1000);
+		intake_mg.move(-80);
+		drive.drive(-4,  50);
+		lift_mg.move_relative(-2.2, 100);
+		pros::delay(1250);
+		drive.turn(-90, 50);
+		drive.drive(10, 50);
+		drive.turn(-90, 50);
+		drive.drive(16, 50);
+		intake_mg.move(80);
+		pros::delay(750);
+		lift_mg.move_relative(0.3, 100);
+		drive.drive(-3, 25);
+		drive.turn(180, 50);
+		lift_mg.move_relative(4.7, 100);
 	}
-	lift_mg.move(0);
-	drive.drive(-1, 25);
-	intake_mg.move(-50);
-	pros::delay(100);
-	intake_mg.move(0);
-	// finish pin 2
-	drive.drive(-15, 50);
-	drive.turn(-47, 25);
-	lift_mg.move(25);
-	pros::delay(200);
-	lift_mg.move(0);
-	intake_mg.move(75);
-	drive.drive(30, 25);
-	drive.drive(4, 25);
-	lift_mg.move(50);
-	pros::delay(1250);
-	lift_mg.move(0);
-	drive.drive(-5, 25);
-	drive.turn(135, 25);
-	drive.drive(22, 25);
-	lift_mg.move(-50);
-	while(lift_mg.get_position() > liftMgPosition) {
-		pros::delay(20);
+ else if (autonLeftSide) {
+		pros::lcd::set_text(1, "Left Side Autonomous");
+		toggle.move_relative(4, 150);
+		pros::delay(1000);
+		drive.tare();
+		lift_mg.move(75); // 75/127ths power
+		pros::delay(750);
+		lift_mg.move(0);
+		intake_mg.move(75); // positive brings in, negative ejects 
+		drive.drive(16,45);
+		drive.turn(-90);
+		drive.drive(25,45);  
+		lift_mg.move(-60);  //First pin ideally scored here
+		pros::delay(750);
+		lift_mg.move(0);
+		intake_mg.move(-80); 
+		drive.drive(-20,45);
+		drive.turn(42);
+		drive.drive(27, 40);
+		drive.drive(2, 30);
+		intake_mg.move(80);
+		lift_mg.move_relative(3, 100);
+		pros::delay(500);
+		drive.drive(4, 20);
+		drive.turn(-135, 30);
+		drive.drive(24, 50);
+		lift_mg.move_relative(-1.5, 100);
+		pros::delay(1000);
+		intake_mg.move(-80);
+		drive.drive(-3, 100);
+		lift_mg.move_relative(-1.5, 100);
+		drive.drive(-18, 50);
+		drive.turn(38, 50);
+		drive.drive(26, 50);
+		intake_mg.move(80);
+		lift_mg.move_relative(4.2, 100);
+		drive.drive(3, 50);
+		pros::delay(1000);
+		drive.turn(-128, 50);
+		drive.drive(18, 50);
+		lift_mg.move_relative(-2, 100);
+		pros::delay(1000);
+		intake_mg.move(-80);
+		drive.drive(-4,  50);
+		lift_mg.move_relative(-2.2, 100);
+		pros::delay(1250);
+		drive.turn(90, 50);
+		drive.drive(10, 50);
+		drive.turn(90, 50);
+		drive.drive(16, 50);
+		intake_mg.move(80);
+		pros::delay(750);
+		lift_mg.move_relative(0.3, 100);
+		drive.drive(-3, 25);
+		drive.turn(180, 50);
+		lift_mg.move_relative(4.7, 100);
+	} else if (!autonLeftSide && !autonRightSide) {
+		pros::lcd::set_text(1, "Autonomous Disabled");
+	} else {
+		pros::lcd::set_text(1, "Variables Mismatched");
 	}
-	lift_mg.move(0);
-	intake_mg.move(-50);
-	drive.drive(-10, 25);
-	lift_mg.move(25);
-	pros::delay(200);
-	lift_mg.move(0);
-	intake_mg.move(0);
-	drive.turn(-55);
-	intake_mg.move(75);
-	drive.drive(23, 25);
-	drive.turn(120);
-	lift_mg.move(80);
-	pros::delay(2000);
-	lift_mg.move(0);
-	drive.drive(24, 25);
-	lift_mg.move(-50);
-	pros::delay(500);
-	lift_mg.move(0);
-	intake_mg.move(-50);
-	drive.drive(-4, 25);
-	intake_mg.move(0);
-	lift_mg.move(-90);
-	while(lift_mg.get_position() > liftMgPosition) {
-		pros::delay(20);
-	}
-	lift_mg.move(0);
-	drive.drive(-18, 25);
-	drive.turn(45);
-	drive.drive(22, 25);
-	drive.tare();
-	drive.turn(-45, 25);
-	drive.drive(36, 25);
-	drive.turn(90, 25);
-	drive.drive(-24, 25);
-	drive.drive(1, 50);
-	pros::delay(200);
-	drive.drive(-8, 120);
-	drive.drive(4, 25);
-	drive.drive(-8, 100);
-	drive.drive(60, 50);
-	drive.stop();
-
-    pros::lcd::set_text(1, "Auton Complete");
 }
+
 /**
  * Runs the operator control code. This function will be started in its own task
  * with the default priority and stack size whenever the robot is enabled via
@@ -316,6 +355,7 @@ void digital_right_function() {
 void opcontrol() {
 	
 	pros::lcd::set_text(1, "Driver Control");
+	autonomous();
 	
 	// Record initial position so lift never goes back further than start
 	lift_mg.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
