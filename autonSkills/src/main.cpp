@@ -177,7 +177,7 @@ void competition_initialize() {
 void autonomous() { // 1 rotation = 5.5 inches from bottom C-channels
 	lift_mg.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
 	intake_mg.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
-	if (autonRightSide) {
+	if (autonLeftSide) {
 		toggle.move_relative(4, 150);
 		pros::delay(1000);
 		drive.tare();
@@ -199,7 +199,7 @@ void autonomous() { // 1 rotation = 5.5 inches from bottom C-channels
 		intake_mg.move(80);
 		lift_mg.move_relative(3, 100);
 		pros::delay(500);
-		drive.drive(4, 20);
+		drive.drive(6, 20);
 		drive.turn(135, 30);
 		drive.drive(24, 50);
 		lift_mg.move_relative(-1.5, 100);
@@ -209,7 +209,7 @@ void autonomous() { // 1 rotation = 5.5 inches from bottom C-channels
 		lift_mg.move_relative(-1.5, 100);
 		drive.drive(-18, 50);
 		drive.turn(-38, 50);
-		drive.drive(26, 50);
+		drive.drive(29, 50);
 		intake_mg.move(80);
 		lift_mg.move_relative(4.2, 100);
 		drive.drive(3, 50);
@@ -222,18 +222,21 @@ void autonomous() { // 1 rotation = 5.5 inches from bottom C-channels
 		drive.drive(-4,  50);
 		lift_mg.move_relative(-2.2, 100);
 		pros::delay(1250);
-		drive.turn(-90, 50);
+		drive.turn(90, 50);
 		drive.drive(10, 50);
-		drive.turn(-90, 50);
-		drive.drive(16, 50);
+		drive.turn(90, 50);
+		drive.drive(20, 50);
+		drive.turn(90, 50);
+		drive.drive(24, 50);
 		intake_mg.move(80);
 		pros::delay(750);
 		lift_mg.move_relative(0.3, 100);
 		drive.drive(-3, 25);
-		drive.turn(180, 50);
 		lift_mg.move_relative(4.7, 100);
+		drive.turn(-135, 50);
+		drive.drive(72, 75);
 	}
- else if (autonLeftSide) {
+ else if (autonRightSide) {
 		pros::lcd::set_text(1, "Left Side Autonomous");
 		toggle.move_relative(4, 150);
 		pros::delay(1000);
@@ -256,7 +259,7 @@ void autonomous() { // 1 rotation = 5.5 inches from bottom C-channels
 		intake_mg.move(80);
 		lift_mg.move_relative(3, 100);
 		pros::delay(500);
-		drive.drive(4, 20);
+		drive.drive(6, 20);
 		drive.turn(-135, 30);
 		drive.drive(24, 50);
 		lift_mg.move_relative(-1.5, 100);
@@ -266,7 +269,7 @@ void autonomous() { // 1 rotation = 5.5 inches from bottom C-channels
 		lift_mg.move_relative(-1.5, 100);
 		drive.drive(-18, 50);
 		drive.turn(38, 50);
-		drive.drive(26, 50);
+		drive.drive(29, 50);
 		intake_mg.move(80);
 		lift_mg.move_relative(4.2, 100);
 		drive.drive(3, 50);
@@ -288,7 +291,9 @@ void autonomous() { // 1 rotation = 5.5 inches from bottom C-channels
 		lift_mg.move_relative(0.3, 100);
 		drive.drive(-3, 25);
 		lift_mg.move_relative(4.7, 100);
-		drive.turn(170, 50);
+		drive.turn(135, 50);
+		drive.drive(72, 75);
+
 	} else if (!autonLeftSide && !autonRightSide) {
 		pros::lcd::set_text(1, "Autonomous Disabled");
 	} else {
