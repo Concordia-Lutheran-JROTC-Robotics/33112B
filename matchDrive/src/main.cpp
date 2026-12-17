@@ -193,9 +193,9 @@ void autonomous() { // 1 rotation = 5.5 inches from bottom C-channels
 		intake_mg.move(-80); 
 		drive.drive(-20,45);
 		drive.turn(-42);
-		intake_mg.move(80);
 		drive.drive(27, 40);
 		drive.drive(2, 30);
+		intake_mg.move(80);
 		lift_mg.move_relative(3, 100);
 		pros::delay(500);
 		drive.drive(4, 20);
@@ -204,8 +204,6 @@ void autonomous() { // 1 rotation = 5.5 inches from bottom C-channels
 		lift_mg.move_relative(-1.5, 100);
 		pros::delay(1000);
 		intake_mg.move(-80);
-		drive.drive(-3, 100);
-		lift_mg.move_relative(-1.5, 100);
 	}
  else if (autonLeftSide) {
 		pros::lcd::set_text(1, "Left Side Autonomous");
@@ -225,9 +223,9 @@ void autonomous() { // 1 rotation = 5.5 inches from bottom C-channels
 		intake_mg.move(-80); 
 		drive.drive(-20,45);
 		drive.turn(42);
-		intake_mg.move(80);
 		drive.drive(27, 40);
 		drive.drive(2, 30);
+		intake_mg.move(80);
 		lift_mg.move_relative(3, 100);
 		pros::delay(500);
 		drive.drive(4, 20);
@@ -238,6 +236,9 @@ void autonomous() { // 1 rotation = 5.5 inches from bottom C-channels
 		intake_mg.move(-80);
 		drive.drive(-3, 100);
 		lift_mg.move_relative(-1.5, 100);
+		drive.drive(-18, 50);
+		drive.turn(45, 50);
+		drive.drive(18, 50);
 
 	} else if (!autonLeftSide && !autonRightSide) {
 		pros::lcd::set_text(1, "Autonomous Disabled");
@@ -324,7 +325,6 @@ void digital_r1_function() {
 void opcontrol() {
 	
 	pros::lcd::set_text(1, "Driver Control");
-	autonomous();
 	
 	// Record initial position so lift never goes back further than start
 	lift_mg.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
