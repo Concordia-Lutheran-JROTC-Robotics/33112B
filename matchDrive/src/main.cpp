@@ -206,7 +206,6 @@ void autonomous() { // 1 rotation = 5.5 inches from bottom C-channels
 		intake_mg.move(-80);
 	}
  else if (autonLeftSide) {
-		pros::lcd::set_text(1, "Left Side Autonomous");
 		toggle.move_relative(4, 150);
 		pros::delay(1000);
 		drive.tare();
@@ -215,21 +214,21 @@ void autonomous() { // 1 rotation = 5.5 inches from bottom C-channels
 		lift_mg.move(0);
 		intake_mg.move(75); // positive brings in, negative ejects 
 		drive.drive(16,45);
-		drive.turn(-90);
+		drive.turn(90);
 		drive.drive(25,45);  
 		lift_mg.move(-60);  //First pin ideally scored here
 		pros::delay(750);
 		lift_mg.move(0);
 		intake_mg.move(-80); 
 		drive.drive(-20,45);
-		drive.turn(42);
+		drive.turn(-42);
 		drive.drive(27, 40);
 		drive.drive(2, 30);
 		intake_mg.move(80);
 		lift_mg.move_relative(3, 100);
 		pros::delay(500);
-		drive.drive(4, 20);
-		drive.turn(-135, 30);
+		drive.drive(6, 20);
+		drive.turn(135, 30);
 		drive.drive(24, 50);
 		lift_mg.move_relative(-1.5, 100);
 		pros::delay(1000);
@@ -237,8 +236,31 @@ void autonomous() { // 1 rotation = 5.5 inches from bottom C-channels
 		drive.drive(-3, 100);
 		lift_mg.move_relative(-1.5, 100);
 		drive.drive(-18, 50);
-		drive.turn(45, 50);
+		drive.turn(-38, 50);
+		drive.drive(29, 50);
+		intake_mg.move(80);
+		lift_mg.move_relative(4.2, 100);
+		drive.drive(3, 50);
+		pros::delay(1000);
+		drive.turn(128, 50);
 		drive.drive(18, 50);
+		lift_mg.move_relative(-2, 100);
+		pros::delay(1000);
+		intake_mg.move(-80);
+		drive.drive(-4,  50);
+		lift_mg.move_relative(-2.2, 100);
+		pros::delay(1250);
+		drive.turn(-90, 50);
+		drive.drive(10, 50);
+		drive.turn(-90, 50);
+		drive.drive(17, 50);
+		intake_mg.move(80);
+		pros::delay(750);
+		lift_mg.move_relative(0.3, 100);
+		drive.drive(-3, 25);
+		lift_mg.move_relative(4.7, 100);
+		drive.turn(-135, 50);
+		drive.drive(72, 75);
 
 	} else if (!autonLeftSide && !autonRightSide) {
 		pros::lcd::set_text(1, "Autonomous Disabled");

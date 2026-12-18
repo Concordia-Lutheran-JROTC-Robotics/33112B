@@ -199,7 +199,7 @@ void autonomous() { // 1 rotation = 5.5 inches from bottom C-channels
 		intake_mg.move(80);
 		lift_mg.move_relative(3, 100);
 		pros::delay(500);
-		drive.drive(6, 20);
+		drive.drive(8, 20);
 		drive.turn(135, 30);
 		drive.drive(24, 50);
 		lift_mg.move_relative(-1.5, 100);
@@ -222,12 +222,10 @@ void autonomous() { // 1 rotation = 5.5 inches from bottom C-channels
 		drive.drive(-4,  50);
 		lift_mg.move_relative(-2.2, 100);
 		pros::delay(1250);
-		drive.turn(90, 50);
+		drive.turn(-90, 50);
 		drive.drive(10, 50);
-		drive.turn(90, 50);
-		drive.drive(20, 50);
-		drive.turn(90, 50);
-		drive.drive(24, 50);
+		drive.turn(-90, 50);
+		drive.drive(17, 50);
 		intake_mg.move(80);
 		pros::delay(750);
 		lift_mg.move_relative(0.3, 100);
